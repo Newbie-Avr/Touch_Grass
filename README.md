@@ -8,7 +8,16 @@ To get started, choose home-screen shortcuts, select distracting apps under Sett
 
 ## Demo
 
-There is no public hosted demo or video link yet. The separately supplied installable APK is the current demo build. It is about 11.5 MB, signed with an Android debug key for testing and personal installation, and supports arm64-v8a devices only. It is not a production or Play Store-signed release. No Android device/emulator installation smoke test has been performed.
+There is no public hosted demo or video link yet. 
+<img width="1079" height="2399" alt="Screenshot_2026-11-29-07-55-17-61_2e107026da42866a5d7a260dd4baceed" src="https://github.com/user-attachments/assets/87e8bdcc-39ab-48ab-abb5-25c0410e0a18" />
+<img width="1080" height="2400" alt="Screenshot_2026-11-29-07-16-45-43_30c6983bc3d06c135b6bc01abf7f0e86" src="https://github.com/user-attachments/assets/b4d5807c-04b0-40d5-b709-62c6ffb3a80b" />
+<img width="1080" height="2400" alt="Screenshot_2026-11-29-07-15-58-25_30c6983bc3d06c135b6bc01abf7f0e86" src="https://github.com/user-attachments/assets/83b03b30-771d-4060-97f5-19c3ea99493e" />
+<img width="1080" height="2400" alt="Screenshot_2026-11-29-07-16-45-43_30c6983bc3d06c135b6bc01abf7f0e86" src="https://github.com/user-attachments/assets/4946c2b6-c259-494e-802b-c4cbffa1a364" />
+
+
+
+
+The separately supplied installable APK is the current demo build. It is about 11.5 MB, signed with an Android debug key for testing and personal installation, and supports arm64-v8a devices only. It is not a production or Play Store-signed release. No Android device/emulator installation smoke test has been performed.
 
 ## Code
 
