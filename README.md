@@ -18,6 +18,8 @@ Touch Grass is a modified Android launcher based on [Olauncher](https://github.c
 
 - **Liquid Glass settings:** nature-inspired settings surfaces organize launcher, wellbeing, Touch Grass, AI, and About controls.
 
+- **it is still in alfa stage and in debug mode kindly report bugs**
+
 ## Install and get started
 
 The project builds a debug APK named Touch Grass. Open the APK on an Android device, allow installation from that file source if Android asks, install it, and choose Touch Grass as the default Home app. The supplied debug build uses the package ID `app.olauncher.debug` and an Android debug signature; it is for testing and personal installation, not a Play Store release. A debug-signed build is a separate Android app from a release-signed package.
