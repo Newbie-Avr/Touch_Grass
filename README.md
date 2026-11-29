@@ -7,10 +7,18 @@ Touch Grass is a modified Android launcher based on [Olauncher](https://github.c
 ## Features
 
 - **Minimal home screen:** a simple clock/date, user-selected app shortcuts, and a daily outdoor mission preview. Fresh installs use centered alignment; saved alignment preferences remain respected.
+  <img width="1080" height="2400" alt="Screenshot_2026-11-29-07-15-58-25_30c6983bc3d06c135b6bc01abf7f0e86" src="https://github.com/user-attachments/assets/d528a1e2-b90b-4061-b110-97b7aa4692fc" />
+
 - **Brick Mode:** select distracting apps to interrupt. While Brick Mode is active, selected eligible apps are hidden from Olauncher's app list and home shortcuts; opening them elsewhere triggers the deliberate pause flow. Phone, emergency, navigation, system apps, and user-protected essentials are exempt. Bypasses are fixed at five minutes and retain a second confirmation and reflection friction after repeated bypasses.
+  <img width="1080" height="2400" alt="Screenshot_2026-11-29-07-16-45-43_30c6983bc3d06c135b6bc01abf7f0e86" src="https://github.com/user-attachments/assets/adc3a4d5-b90c-4c89-aab0-c98beef7b975" />
+
 - **Touch Grass missions and timer:** open the mission from the home screen, mark the daily outdoor activity complete, and choose a 15-, 30-, or 60-minute screen-free timer.
+  <img width="1079" height="2399" alt="Screenshot_2026-11-29-07-55-17-61_2e107026da42866a5d7a260dd4baceed" src="https://github.com/user-attachments/assets/a93574ef-5f76-4f53-addf-e9a382ba4752" />
+
 - **Optional on-device suggestions:** import a compatible `.litertlm` model from Settings → AI for local outdoor ideas. The model is not bundled; inference is offline, and the mission and timer work without a model or network access.
 - **Liquid Glass settings:** nature-inspired settings surfaces organize launcher, wellbeing, Touch Grass, AI, and About controls.
+  <img width="1080" height="2400" alt="Screenshot_2026-11-29-07-16-57-40_30c6983bc3d06c135b6bc01abf7f0e86" src="https://github.com/user-attachments/assets/fe7c261f-de2a-4022-a8bd-17e508922098" />
+
 
 ## Install and get started
 
