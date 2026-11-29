@@ -1,64 +1,25 @@
-# Touch Grass
+## What I Built
 
-## Credits to Olauncher
+Touch Grass is a GPL-3.0 Android launcher fork based on [Olauncher](https://github.com/tanujnotes/Olauncher), created by Tanuj and its contributors. Olauncher remains the upstream foundation; its authorship and license notices are preserved in [NOTICE.md](NOTICE.md) and [LICENSE](LICENSE).
 
-Touch Grass is a modified Android launcher based on [Olauncher](https://github.com/tanujnotes/Olauncher), created by Tanuj and its contributors. Olauncher provides the launcher foundation and remains the upstream project; its original authors' copyright notices and contributions are not reassigned to Touch Grass. This fork keeps Olauncher's GPL-3.0 license and adds Touch Grass-specific launcher, wellbeing, and local-AI features. See [NOTICE.md](NOTICE.md) for project-specific attribution and [LICENSE](LICENSE) for the complete license text.
+It is for people who want to spend less time in distracting apps and make it easier to step outside. The home screen focuses on a clock, date, selected essentials, and a daily outdoor mission. Brick Mode lets users select distracting apps, hides selected apps from the launcher while the mode is active, and adds an intentional interruption before opening them. Calls, emergency use, navigation, and other protected essentials remain available. Touch Grass Mode provides a daily mission and an optional screen-free timer. The settings use a nature-inspired, translucent visual style.
 
-## Features
+To get started, choose home-screen shortcuts, select distracting apps under Settings → Digital Wellbeing, and enable Brick Mode with the requested Android accessibility permission. Tap the mission or Touch Grass Mode to start an outdoor activity and optionally set a timer. Local AI is optional: import a compatible model under Settings → AI; the launcher, Brick Mode, missions, and timer remain usable without a model or internet access.
 
-- **Minimal home screen:** a simple clock/date, user-selected app shortcuts, and a daily outdoor mission preview. Fresh installs use centered alignment; saved alignment preferences remain respected.
-  <img width="1080" height="2400" alt="Screenshot_2026-11-29-07-15-58-25_30c6983bc3d06c135b6bc01abf7f0e86" src="https://github.com/user-attachments/assets/d528a1e2-b90b-4061-b110-97b7aa4692fc" />
+## Demo
 
-- **Brick Mode:** select distracting apps to interrupt. While Brick Mode is active, selected eligible apps are hidden from Olauncher's app list and home shortcuts; opening them elsewhere triggers the deliberate pause flow. Phone, emergency, navigation, system apps, and user-protected essentials are exempt. Bypasses are fixed at five minutes and retain a second confirmation and reflection friction after repeated bypasses.
-  <img width="1080" height="2400" alt="Screenshot_2026-11-29-07-16-45-43_30c6983bc3d06c135b6bc01abf7f0e86" src="https://github.com/user-attachments/assets/adc3a4d5-b90c-4c89-aab0-c98beef7b975" />
+There is no public hosted demo or video link yet. The separately supplied installable APK is the current demo build. It is about 11.5 MB, signed with an Android debug key for testing and personal installation, and supports arm64-v8a devices only. It is not a production or Play Store-signed release. No Android device/emulator installation smoke test has been performed.
 
-- **Touch Grass missions and timer:** open the mission from the home screen, mark the daily outdoor activity complete, and choose a 15-, 30-, or 60-minute screen-free timer.
-  <img width="1079" height="2399" alt="Screenshot_2026-11-29-07-55-17-61_2e107026da42866a5d7a260dd4baceed" src="https://github.com/user-attachments/assets/a93574ef-5f76-4f53-addf-e9a382ba4752" />
+## Code
 
-- **Optional on-device suggestions:** import a compatible `.litertlm` model from Settings → AI for local outdoor ideas. The model is not bundled; inference is offline, and the mission and timer work without a model or network access.
-- **Liquid Glass settings:** nature-inspired settings surfaces organize launcher, wellbeing, Touch Grass, AI, and About controls.
-  <img width="1080" height="2400" alt="Screenshot_2026-11-29-07-16-57-40_30c6983bc3d06c135b6bc01abf7f0e86" src="https://github.com/user-attachments/assets/fe7c261f-de2a-4022-a8bd-17e508922098" />
+The complete source is in this repository and the accompanying `Touch Grass source.zip` archive. Some relevant files are [`LocalOutdoorAiSession.kt`](app/src/main/java/app/olauncher/LocalOutdoorAiSession.kt), [`BrickInterruptionActivity.kt`](app/src/main/java/app/olauncher/BrickInterruptionActivity.kt), [`TouchGrassActivity.kt`](app/src/main/java/app/olauncher/TouchGrassActivity.kt), and [`app/build.gradle`](app/build.gradle). The project preserves the GPL-3.0 license and Olauncher attribution. The upstream project is [Olauncher on GitHub](https://github.com/tanujnotes/Olauncher).
 
+## How I Built It
 
-## Install and get started
+I adapted the existing Olauncher Android project rather than creating a new app. The app uses Kotlin and Android Views. Its optional local-AI path uses the open-source LiteRT-LM Android runtime (version 0.20.0) and explicitly selects the CPU backend. Users import a compatible `.litertlm` model; the app does not include model weights or send prompts to a cloud AI service. [Qwen3-0.6B from LiteRT Community](https://huggingface.co/litert-community/Qwen3-0.6B) is documented as one possible compatible starter model, not bundled in this build. AI suggestions are limited to outdoor activities and brief mindful prompts.
 
-The project builds a debug APK named Touch Grass. Open the APK on an Android device, allow installation from that file source if Android asks, install it, and choose Touch Grass as the default Home app. The supplied debug build uses the package ID `app.olauncher.debug` and an Android debug signature; it is for testing and personal installation, not a Play Store release. A debug-signed build is a separate Android app from a release-signed package.
+The compact release is built with `./gradlew assembleRelease`; unit tests can be run with `./gradlew testDebugUnitTest`. Release shrinking and resource shrinking are enabled, and native libraries are compressed in the APK for install-time extraction. The release targets arm64-v8a only. This checkout uses JDK 17, Android Gradle Plugin 8.9.1, Kotlin 2.4.0, and an R8 9.1.31 override for dependency compatibility. The release build succeeded and all 20 unit tests passed. Release lint completed with warnings; it did not fail the build.
 
-After installation:
+## Why Does Open Innovation Matter?
 
-1. **Choose home apps.** Long-press a home-screen app slot and select the app you want there. Use Settings to adjust the number of slots and alignment.
-2. **Set up Brick Mode.** In Settings → Digital Wellbeing, select the distracting apps. Turn Brick Mode on from the home screen or Settings, review its disclosure, and enable Olauncher's Accessibility service in Android settings when prompted. Selected apps are hidden only while Brick Mode is active; turn it off to restore them to launcher listings. The feature does not uninstall apps or prevent access through other launchers or system surfaces.
-3. **Use Touch Grass.** Tap the home-screen Touch Grass Mode button or the mission preview. Mark the daily mission complete and optionally start a 15-, 30-, or 60-minute timer. Returning home shows whether a timer is active.
-4. **Optionally add local AI.** Import a compatible `.litertlm` model under Settings → AI. A compatible model must be obtained separately and may require substantial storage and memory. The app does not download model weights. See [the local AI runtime notes](docs/LOCAL_AI_RUNTIME.md) for a model example and compatibility details.
-
-## Build from source
-
-### Requirements
-
-- JDK 17
-- Android SDK with Android platform/build tools for API 36
-- The checked-in Gradle wrapper (Gradle 8.11.1)
-
-From the repository root, run:
-
-```bash
-./gradlew testDebugUnitTest assembleDebug lintDebug
-```
-
-The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`. The Android Gradle Plugin is 8.9.1 and Kotlin is 2.4.0 in this checkout. If changing compiler, Gradle, or LiteRT-LM versions, validate their compatibility together; see [docs/LOCAL_AI_RUNTIME.md](docs/LOCAL_AI_RUNTIME.md). No production signing key is included. Configure and protect your own release signing credentials before distributing a release build.
-
-## What maintainers should update
-
-When preparing a new release or changing the app, review all related items rather than changing only the visible app name:
-
-- **Branding:** `app/src/main/res/values/strings.xml` (`app_name`), launcher icon resources under `app/src/main/res/mipmap-*`, and this README.
-- **Release identity:** `applicationId`, `namespace`, `versionCode`, and `versionName` in `app/build.gradle`; check manifest/provider references before changing a package ID. Keep the debug suffix in mind when testing installation alongside another build.
-- **Build toolchain:** SDK levels in `app/build.gradle`, the Android Gradle Plugin and Kotlin versions in `gradle/libs.versions.toml`, the Gradle wrapper in `gradle/wrapper/gradle-wrapper.properties`, and the required JDK. Run the full test/build/lint command after upgrades.
-- **Brick Mode safety:** review the package exemptions and safe-target policy in `BrickModePolicy.kt`, accessibility disclosure and user-facing copy in `strings.xml`, and the policy unit tests whenever enforcement behavior changes.
-- **Local AI:** update the LiteRT-LM dependency in `app/build.gradle`, compatibility rationale/model guidance in `docs/LOCAL_AI_RUNTIME.md`, and import/runtime behavior together. Check licenses for the runtime and for any model weights; model weights are separate from this source license and are not included in the APK or source archive.
-- **Licensing and attribution:** keep the GPL-3.0 text in `LICENSE` intact, preserve upstream Olauncher notices, and update `NOTICE.md` or third-party notices if ownership, included components, or attributions change. Imported models have their own terms.
-- **Release artifacts:** regenerate and verify the APK and source archive after source changes. Do not place signing keys, local machine settings, build caches, or private model files in the archive. Use a protected release key for production distribution.
-
-## License and attribution
-
-The project is distributed under the GNU General Public License, version 3. The standard license text is kept verbatim in [LICENSE](LICENSE); project-specific attribution is recorded separately in [NOTICE.md](NOTICE.md). Third-party components and user-supplied model weights remain subject to their respective licenses.
+Open innovation made it possible to build on Olauncher’s openly licensed launcher foundation, retain attribution, and adapt the project instead of starting from scratch. An open local inference runtime also lets the AI feature remain optional, inspectable, and model-replaceable. People can use the wellbeing tools without AI, choose compatible open-weight models for private on-device suggestions, and improve or redistribute the project under its GPL-3.0 terms without depending on a closed AI API.
